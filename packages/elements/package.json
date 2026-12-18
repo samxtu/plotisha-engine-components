@@ -11,21 +11,49 @@
     "directory": "packages/elements"
   },
   "bugs": "https://github.com/samxtu/plotisha-engine-components/issues",
-  "keywords": ["plotisha", "plotisha-engine", "web-components", "custom-elements", "lit", "leaflet", "map", "gis", "real-estate", "plots"],
+  "keywords": [
+    "plotisha",
+    "plotisha-engine",
+    "web-components",
+    "custom-elements",
+    "lit",
+    "leaflet",
+    "map",
+    "gis",
+    "real-estate",
+    "plots"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./google": { "types": "./dist/google.d.ts", "default": "./dist/google.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./google": {
+      "types": "./dist/google.d.ts",
+      "default": "./dist/google.js"
+    },
     "./custom-elements.json": "./custom-elements.json",
     "./cdn/*": "./dist/cdn/*",
     "./package.json": "./package.json"
   },
   "customElements": "custom-elements.json",
-  "sideEffects": ["./dist/index.js", "./dist/google.js", "./dist/cdn/*", "./dist/chunk-*.js"],
-  "files": ["dist", "custom-elements.json", "README.md", "LICENSE"],
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/google.js",
+    "./dist/cdn/*",
+    "./dist/chunk-*.js"
+  ],
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "build": "tsup && npm run analyze",
     "analyze": "cem analyze --litelement --globs \"src/*.ts\" --exclude \"src/*.test.ts\" --outdir .",
@@ -46,5 +74,7 @@
     "typescript": "~5.9.3",
     "vitest": "^3.2.4"
   },
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }
