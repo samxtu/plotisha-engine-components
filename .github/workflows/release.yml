@@ -7,9 +7,14 @@ name: Release
 # 3. Merging that pull request runs this workflow again, which publishes the new
 #    versions to npm with provenance and pushes the git tags.
 #
-# One-time setup on npmjs.com (needs 2FA, done by a package owner): each package →
-# Settings → Trusted publishing → GitHub Actions, repository
-# samxtu/plotisha-engine-components, workflow release.yml.
+# One-time setup per package, by a package owner with 2FA (docs.npmjs.com/trusted-publishers):
+#   Website: npmjs.com → Packages → the package → Settings → Trusted publishing →
+#            GitHub Actions; user samxtu, repository plotisha-engine-components,
+#            workflow release.yml, environment empty, allowed actions: tick npm publish.
+#   CLI (npm 11.15+, signed in with `npm login`, not a token):
+#     npm trust github @plotisha/engine-core --file release.yml \
+#       --repo samxtu/plotisha-engine-components --allow-publish -y
+# A new trust setting expires unless a publish succeeds within 2 days.
 on:
   push:
     branches: [main]
