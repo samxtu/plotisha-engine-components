@@ -2,7 +2,7 @@
  * @plotisha/engine-core — framework-independent client and state for Plotisha
  * Engine (https://plotisha.tech). No runtime dependencies.
  */
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 export * from "./types";
 export { EngineError, isEngineError, type EngineErrorCode } from "./errors";

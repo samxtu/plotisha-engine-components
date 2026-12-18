@@ -10,7 +10,7 @@ import { PlotishaMap } from "./map";
 import { PlotishaPlotDetails } from "./plot-details";
 import type { PlotishaEventMap } from "./events";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 const define = (name: string, ctor: CustomElementConstructor) => {
   if (typeof customElements !== "undefined" && !customElements.get(name)) customElements.define(name, ctor);
