@@ -40,7 +40,7 @@ export type {
 } from "@plotisha/engine-elements";
 export type { PlotishaMapElement };
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 let elementsLoading: Promise<unknown> | null = null;
 let googleLoading: Promise<unknown> | null = null;

@@ -1,6 +1,6 @@
 {
   "name": "@plotisha/engine-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-independent TypeScript client and state for Plotisha Engine: project maps, plots, plot details and website inquiries.",
   "license": "MIT",
   "author": "Plotisha Network Limited",

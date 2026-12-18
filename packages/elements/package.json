@@ -1,6 +1,6 @@
 {
   "name": "@plotisha/engine-elements",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Web Components for Plotisha Engine: an interactive plot map, plot details and inquiry CTAs for any website or framework.",
   "license": "MIT",
   "author": "Plotisha Network Limited",
@@ -61,7 +61,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@plotisha/engine-core": "0.1.0",
+    "@plotisha/engine-core": "0.1.1",
     "leaflet": "^1.9.4",
     "lit": "^3.3.0"
   },

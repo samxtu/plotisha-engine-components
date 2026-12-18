@@ -1,6 +1,6 @@
 {
   "name": "@plotisha/engine-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React components for Plotisha Engine: <PlotishaMap> with typed props and events, SSR-safe.",
   "license": "MIT",
   "author": "Plotisha Network Limited",
@@ -51,7 +51,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@plotisha/engine-elements": "0.1.0"
+    "@plotisha/engine-elements": "0.1.1"
   },
   "peerDependencies": {
     "react": ">=18"
