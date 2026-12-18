@@ -3,7 +3,8 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { respond } from "./fixtures.mjs";
 
-const EXAMPLES = { vanilla: 4301, react: 4302, vue: 4303, svelte: 4304, angular: 4305 };
+// E2E_APPS='{"my-app":4311}' tests other builds (e.g. code written by a coding agent) with the same script.
+const EXAMPLES = process.env.E2E_APPS ? JSON.parse(process.env.E2E_APPS) : { vanilla: 4301, react: 4302, vue: 4303, svelte: 4304, angular: 4305 };
 const ONLY = process.env.E2E_ONLY?.split(",");
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
 

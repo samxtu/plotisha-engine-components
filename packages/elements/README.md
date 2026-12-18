@@ -233,11 +233,12 @@ plotisha-map {
 | `--plotisha-dimmed-opacity` | `0.15` |
 | `--plotisha-boundary-color` | `#0284c7` |
 | `--plotisha-font-family` / `--plotisha-font-size` | `system-ui` / `14px` |
-| `--plotisha-radius` / `--plotisha-map-radius` | `12px` |
+| `--plotisha-radius` | `12px` (panels, inputs; also the map corners) |
+| `--plotisha-map-radius` | value of `--plotisha-radius` |
 | `--plotisha-space` | `16px` |
 | `--plotisha-panel-bg` / `--plotisha-panel-text` / `--plotisha-panel-muted` | `#ffffff` / `#0f172a` / `#475569` |
 | `--plotisha-panel-border` / `--plotisha-panel-shadow` / `--plotisha-panel-width` | |
-| `--plotisha-cta-radius` | `10px` |
+| `--plotisha-cta-radius` | `10px` (CTA buttons; not derived from `--plotisha-radius`) |
 | `--plotisha-sheet-max-height` | `72%` |
 | `--plotisha-focus-ring` | `#2563eb` |
 | `--plotisha-color-error` / `--plotisha-color-success` | `#b91c1c` / `#047857` |
