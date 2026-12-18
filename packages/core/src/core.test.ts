@@ -184,6 +184,9 @@ describe("format", () => {
     expect(formatArea(567)).toBe("567 m²");
     expect(plotTitle({ plotNumber: "12", blockNumber: "A" })).toBe("Plot 12, Block A");
     expect(plotTitle({ plotNumber: "12" })).toBe("Plot 12");
+    expect(plotTitle({ plotNumber: "Plot 22", blockNumber: "Block A" })).toBe("Plot 22, Block A");
+    expect(plotTitle({ plotNumber: "plot 7" })).toBe("plot 7");
+    expect(plotTitle({ plotNumber: "Plotland 3" })).toBe("Plot Plotland 3");
   });
 });
 

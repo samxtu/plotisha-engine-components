@@ -50,7 +50,14 @@ export function formatDate(value: string | Date | null | undefined, locale = "en
   }
 }
 
-/** "Plot 12, Block A". */
+/** Adds a label unless the value already starts with it ("12" → "Plot 12", "Plot 12" stays). */
+function labelled(label: string, value: string): string {
+  const v = String(value ?? "").trim();
+  return new RegExp(`^${label}\\b`, "i").test(v) ? v : `${label} ${v}`;
+}
+
+/** "Plot 12, Block A" (also when the data already says "Plot 12" / "Block A"). */
 export function plotTitle(plot: { plotNumber: string; blockNumber?: string | null }): string {
-  return plot.blockNumber ? `Plot ${plot.plotNumber}, Block ${plot.blockNumber}` : `Plot ${plot.plotNumber}`;
+  const title = labelled("Plot", plot.plotNumber);
+  return plot.blockNumber ? `${title}, ${labelled("Block", plot.blockNumber)}` : title;
 }
