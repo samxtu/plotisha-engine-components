@@ -1,4 +1,5 @@
 import type { PlotStatus } from "./types";
+import { isSafeCssColor } from "./security";
 
 /** Default plot colours (the same as Plotisha Engine's own `fillColor`). */
 export const DEFAULT_STATUS_COLORS: Readonly<Record<PlotStatus, string>> = {
@@ -19,8 +20,14 @@ export function normalizeStatus(value: unknown): PlotStatus | null {
   return v === "AVAILABLE" || v === "RESERVED" || v === "SOLD" ? v : null;
 }
 
+/** Default colours with valid overrides applied. Values that are not CSS colours are ignored. */
 export function resolveStatusColors(overrides?: Partial<Record<PlotStatus, string>> | null): Record<PlotStatus, string> {
-  return { ...DEFAULT_STATUS_COLORS, ...(overrides ?? {}) };
+  const colors = { ...DEFAULT_STATUS_COLORS };
+  for (const status of Object.keys(colors) as PlotStatus[]) {
+    const value = overrides?.[status];
+    if (isSafeCssColor(value)) colors[status] = value.trim();
+  }
+  return colors;
 }
 
 export function resolveStatusLabels(overrides?: Partial<Record<PlotStatus, string>> | null): Record<PlotStatus, string> {

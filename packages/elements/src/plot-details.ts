@@ -4,6 +4,8 @@ import {
   formatArea,
   formatPrice,
   plotTitle,
+  isSafeCssColor,
+  isSafeResourceUrl,
   resolveLinkHref,
   resolveStatusColors,
   resolveStatusLabels,
@@ -319,7 +321,7 @@ export class PlotishaPlotDetails extends LitElement {
   }
 
   private images(view: PlotDetailsView) {
-    const images = view.detail.plot?.images ?? [];
+    const images = (view.detail.plot?.images ?? []).filter((img) => isSafeResourceUrl(img.thumbnailUrl || img.url));
     if (!view.showImages || !images.length) return nothing;
     const sorted = [...images].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
     const title = view.plot ? plotTitle(view.plot) : "Plot";
@@ -332,7 +334,12 @@ export class PlotishaPlotDetails extends LitElement {
 
   private ctaButton(cta: CtaConfig, view: PlotDetailsView) {
     const variant = cta.variant ?? "primary";
-    const style = [cta.color ? `--cta-bg:${cta.color}` : "", cta.textColor ? `--cta-fg:${cta.textColor}` : ""].filter(Boolean).join(";");
+    const style = [
+      isSafeCssColor(cta.color) ? `--cta-bg:${cta.color}` : "",
+      isSafeCssColor(cta.textColor) ? `--cta-fg:${cta.textColor}` : "",
+    ]
+      .filter(Boolean)
+      .join(";");
     const part = `cta ${variant === "primary" ? "cta-primary" : "cta-secondary"}`;
     const plot = view.plot!;
     if (cta.action.type === "link") {

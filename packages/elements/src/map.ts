@@ -6,6 +6,7 @@ import {
   createInquirySubmitter,
   createProjectStore,
   formatPrice,
+  isSafeResourceUrl,
   plotTitle,
   resolveStatusColors,
   resolveStatusLabels,
@@ -24,6 +25,7 @@ import leafletCss from "leaflet/dist/leaflet.css";
 import {
   OSM_TILES,
   parseJsonAttribute,
+  sanitizeAttribution,
   validDetailFields,
   type DetailField,
   type DetailsLayout,
@@ -68,6 +70,15 @@ interface Resolved {
 }
 
 const cssVar = (el: Element, name: string) => getComputedStyle(el).getPropertyValue(name).trim();
+
+/** True when the only difference between two store states is the hovered plot. */
+export function hoverOnlyChange(next: ProjectState, prev: ProjectState): boolean {
+  if (next.hoveredPlotId === prev.hoveredPlotId) return false;
+  for (const key of Object.keys(next) as Array<keyof ProjectState>) {
+    if (key !== "hoveredPlotId" && next[key] !== prev[key]) return false;
+  }
+  return true;
+}
 
 /**
  * Interactive map of one Plotisha Engine project: plot boundaries coloured by
@@ -543,7 +554,28 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
 
   // ─── Configuration ───────────────────────────────────────────────────────
 
+  private resolvedCache?: { inputs: unknown[]; value: Resolved };
+
+  /**
+   * The effective configuration. Cached until a property or attribute changes, so
+   * renders, hover and keyboard updates don't re-parse JSON attributes or re-check CTAs.
+   * (Assign a new `config` object to change it; edits inside the same object are not seen.)
+   */
   private resolved(): Resolved {
+    const inputs = [
+      this.config, this.apiKey, this.project, this.endpoint, this.provider, this.selectedPlot,
+      this.detailsLayout, this.detailsFields, this.legend, this.selectable, this.tileUrl,
+      this.tileAttribution, this.googleApiKey, this.googleMapId, this.scrollWheelZoom,
+      this.statusColors, this.ctas, this.currency, this.locale,
+    ];
+    const cached = this.resolvedCache;
+    if (cached && cached.inputs.every((v, i) => v === inputs[i])) return cached.value;
+    const value = this.computeResolved();
+    this.resolvedCache = { inputs, value };
+    return value;
+  }
+
+  private computeResolved(): Resolved {
     const c = this.config ?? {};
     const attrColors = parseJsonAttribute<Partial<Record<PlotStatus, string>>>("status-colors", this.statusColors ?? null);
     const attrCtas = parseJsonAttribute<CtaConfig[]>("ctas", this.ctas ?? null);
@@ -618,6 +650,11 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
       );
       return;
     }
+    const tileUrl = r.tiles.url.replace(/\{[^}]*\}/g, "x");
+    if (r.provider !== "google" && !isSafeResourceUrl(tileUrl)) {
+      this.rendererFailed(new EngineError("CONFIG_INVALID", "The tile URL must be an http(s) URL."));
+      return;
+    }
     await this.updateComplete;
     let container: HTMLElement;
     if (factory.lightDom) {
@@ -636,7 +673,8 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
     try {
       const renderer = await factory.create({
         container,
-        tiles: r.tiles,
+        // Map libraries insert attribution as HTML: keep text and http(s) links only.
+        tiles: { ...r.tiles, attribution: sanitizeAttribution(r.tiles.attribution) },
         google: r.google,
         view: r.view,
         style: this.rendererStyle(r),
@@ -694,7 +732,8 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
   // ─── Store → map ─────────────────────────────────────────────────────────
 
   private onStoreChange(s: ProjectState, prev: ProjectState) {
-    this._state = s;
+    // Hover only restyles the map; skipping the element update keeps pointer moves cheap.
+    if (!hoverOnlyChange(s, prev)) this._state = s;
     if (s.status === "ready" && (prev.status !== "ready" || s.map !== prev.map)) {
       this.syncRendererData(true);
       emit(this, "plotisha-ready", { project: s.project!, counts: s.counts });
@@ -707,7 +746,7 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
     if (s.selectedPlotId !== prev.selectedPlotId) {
       this.renderer?.setSelected(s.selectedPlotId, { focus: Boolean(s.selectedPlotId), inset: this.detailsInset() });
       if (s.selectedPlotId) {
-        const p = s.plots.find((x) => x.id === s.selectedPlotId);
+        const p = this.store?.getPlot(s.selectedPlotId);
         if (p) this.announce(`${this.describePlot(p)} selected.`);
         if (this.focusDetailsOnSelect) {
           this.focusDetailsOnSelect = false;
@@ -744,7 +783,7 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
 
   private requestSelect(plotId: string, fromPointer: boolean) {
     const s = this.store?.getState();
-    const feature = s?.plots.find((p) => p.id === plotId);
+    const feature = s?.status === "ready" ? this.store!.getPlot(plotId) : undefined;
     if (!s || !feature) return;
     if (this.resolved().selectable === "available" && feature.properties.status !== "AVAILABLE") {
       this.announce(`${this.describePlot(feature)}. This plot cannot be selected.`);
@@ -772,7 +811,7 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
 
   private plotRef(): PlotRef | null {
     const s = this.store?.getState();
-    const f = s?.selectedPlotId ? s.plots.find((p) => p.id === s.selectedPlotId) : undefined;
+    const f = s?.selectedPlotId ? this.store!.getPlot(s.selectedPlotId) : undefined;
     return f ? { ...f.properties, details: s!.detail.plot } : null;
   }
 
@@ -785,7 +824,7 @@ export class PlotishaMap extends LitElement implements PlotDetailsHost, LegendHo
   private detailsView(): PlotDetailsView {
     const r = this.resolved();
     const s = this.store?.getState();
-    const f = s?.selectedPlotId ? s.plots.find((p) => p.id === s.selectedPlotId) : undefined;
+    const f = s?.selectedPlotId ? this.store!.getPlot(s.selectedPlotId) : undefined;
     const layout = this.layout(r);
     return {
       plot: f?.properties ?? null,

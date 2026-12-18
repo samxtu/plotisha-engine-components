@@ -25,7 +25,8 @@
     "e2e": "playwright test",
     "size": "node scripts/size.mjs",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && node scripts/sync-version.mjs",
+    "sync-version": "node scripts/sync-version.mjs",
     "release": "npm run build && changeset publish"
   },
   "devDependencies": {

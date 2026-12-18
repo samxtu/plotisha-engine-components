@@ -2,8 +2,11 @@ import L from "leaflet";
 import type { BoundaryFeature, Bounds, PlotFeature } from "@plotisha/engine-core";
 import { boundsOf } from "@plotisha/engine-core";
 import type { MapRenderer, RendererFactory, RendererOptions, RendererStyle } from "../renderer";
+import { sameIdSet } from "./shared";
 
 type PlotLayer = L.Path & { feature?: PlotFeature };
+
+const styleKey = (s: L.PathOptions) => `${s.fillColor}|${s.fillOpacity}|${s.color}|${s.weight}|${s.opacity}`;
 
 /** Default renderer: Leaflet on a canvas (fast with hundreds of plots on low-end phones). */
 export const leafletRenderer: RendererFactory = {
@@ -15,6 +18,8 @@ export const leafletRenderer: RendererFactory = {
     let selectedId: string | null = null;
     let hoveredId: string | null = null;
     const layers = new Map<string, PlotLayer>();
+    // Last style applied to each plot: unchanged plots are not restyled (each restyle redraws the canvas).
+    const applied = new WeakMap<PlotLayer, string>();
 
     const map = L.map(container, {
       preferCanvas: true,
@@ -59,10 +64,19 @@ export const leafletRenderer: RendererFactory = {
       };
     };
 
+    const applyStyle = (layer: PlotLayer) => {
+      if (!layer.feature) return;
+      const next = plotStyle(layer.feature);
+      const key = styleKey(next);
+      if (applied.get(layer) === key) return;
+      applied.set(layer, key);
+      layer.setStyle(next);
+    };
+
     const restyle = (id: string | null) => {
       if (!id) return;
       const layer = layers.get(id);
-      if (layer?.feature) layer.setStyle(plotStyle(layer.feature));
+      if (layer) applyStyle(layer);
     };
 
     map.on("click", () => options.onBackgroundClick());
@@ -85,14 +99,15 @@ export const leafletRenderer: RendererFactory = {
             style: { color: style.boundaryColor, weight: 2, fill: false, dashArray: "6 4" },
           } as L.GeoJSONOptions).addTo(boundaryGroup);
         }
-        for (const feature of plots) {
-          const layer = L.geoJSON(feature as unknown as GeoJSON.Feature, {
-            renderer: canvas,
-            style: () => plotStyle(feature),
-          } as L.GeoJSONOptions);
-          layer.eachLayer((l) => {
+        // One GeoJSON layer for every plot (not one layer group per plot) keeps loading fast on large projects.
+        L.geoJSON({ type: "FeatureCollection", features: plots } as unknown as GeoJSON.FeatureCollection, {
+          renderer: canvas,
+          style: (f) => plotStyle(f as unknown as PlotFeature),
+          onEachFeature: (f, l) => {
+            const feature = f as unknown as PlotFeature;
             const path = l as PlotLayer;
             path.feature = feature;
+            applied.set(path, styleKey(plotStyle(feature)));
             path.on("click", (e: L.LeafletMouseEvent) => {
               L.DomEvent.stopPropagation(e);
               options.onPlotClick(feature.id);
@@ -100,17 +115,17 @@ export const leafletRenderer: RendererFactory = {
             path.on("mouseover", () => options.onPlotHover(feature.id));
             path.on("mouseout", () => options.onPlotHover(null));
             layers.set(feature.id, path);
-          });
-          layer.addTo(plotGroup);
-        }
+          },
+        } as L.GeoJSONOptions).addTo(plotGroup);
       },
       setEmphasis(ids) {
+        if (sameIdSet(emphasis, ids)) return;
         emphasis = ids;
-        layers.forEach((layer) => layer.feature && layer.setStyle(plotStyle(layer.feature)));
+        layers.forEach(applyStyle);
       },
       setStyle(next) {
         style = next;
-        layers.forEach((layer) => layer.feature && layer.setStyle(plotStyle(layer.feature)));
+        layers.forEach(applyStyle);
         boundaryGroup.eachLayer((l) => (l as L.GeoJSON).setStyle?.({ color: next.boundaryColor }));
       },
       setSelected(id, opts = {}) {

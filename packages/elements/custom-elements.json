@@ -70,6 +70,24 @@
         },
         {
           "kind": "function",
+          "name": "sanitizeAttribution",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "html",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            }
+          ],
+          "description": "Keeps the text and http(s) links of tile attribution HTML and removes everything\nelse (scripts, event handlers, images, styles). Map libraries insert attribution\nwith innerHTML, so it is cleaned first. Links open in a new tab with rel=\"noopener noreferrer\"."
+        },
+        {
+          "kind": "function",
           "name": "parseJsonAttribute",
           "return": {
             "type": {
@@ -132,6 +150,14 @@
           "name": "OSM_TILES",
           "declaration": {
             "name": "OSM_TILES",
+            "module": "src/config.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sanitizeAttribution",
+          "declaration": {
+            "name": "sanitizeAttribution",
             "module": "src/config.ts"
           }
         },
@@ -901,6 +927,30 @@
       "path": "src/map.ts",
       "declarations": [
         {
+          "kind": "function",
+          "name": "hoverOnlyChange",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "next",
+              "type": {
+                "text": "ProjectState"
+              }
+            },
+            {
+              "name": "prev",
+              "type": {
+                "text": "ProjectState"
+              }
+            }
+          ],
+          "description": "True when the only difference between two store states is the hovered plot."
+        },
+        {
           "kind": "class",
           "description": "Interactive map of one Plotisha Engine project: plot boundaries coloured by\nstatus, selection, a plot details panel (bottom sheet on small screens) and\nconfigurable calls to action.",
           "name": "PlotishaMap",
@@ -1470,8 +1520,27 @@
               "description": "Current state: load status, project, plots, counts, selection and details."
             },
             {
+              "kind": "field",
+              "name": "resolvedCache",
+              "type": {
+                "text": "{ inputs: unknown[]; value: Resolved } | undefined"
+              },
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "resolved",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Resolved"
+                }
+              },
+              "description": "The effective configuration. Cached until a property or attribute changes, so\nrenders, hover and keyboard updates don't re-parse JSON attributes or re-check CTAs.\n(Assign a new `config` object to change it; edits inside the same object are not seen.)"
+            },
+            {
+              "kind": "method",
+              "name": "computeResolved",
               "privacy": "private",
               "return": {
                 "type": {
@@ -1959,6 +2028,14 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "hoverOnlyChange",
+          "declaration": {
+            "name": "hoverOnlyChange",
+            "module": "src/map.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "PlotishaMap",

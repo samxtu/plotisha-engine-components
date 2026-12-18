@@ -44,7 +44,7 @@ export {
   type LinkContext,
   type SubmissionState,
 } from "./cta";
-export { boundsOf, centroidOf, containsPoint, normalizeProjectMap } from "./geometry";
+export { boundsOf, centroidOf, containsPoint, hasValidCoordinates, normalizeProjectMap } from "./geometry";
 export { formatArea, formatDate, formatPrice, plotTitle, type PriceFormatOptions } from "./format";
 export {
   DEFAULT_STATUS_COLORS,
@@ -53,4 +53,5 @@ export {
   resolveStatusColors,
   resolveStatusLabels,
 } from "./status";
+export { isSafeCssColor, isSafeLinkUrl, isSafeResourceUrl, isSecureEndpoint } from "./security";
 export * as operations from "./operations";

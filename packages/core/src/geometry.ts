@@ -15,13 +15,36 @@ function isAreaGeometry(g: unknown): g is AreaGeometry {
   return (type === "Polygon" || type === "MultiPolygon") && Array.isArray((g as { coordinates?: unknown }).coordinates);
 }
 
+const isPosition = (p: unknown): boolean =>
+  Array.isArray(p) &&
+  p.length >= 2 &&
+  typeof p[0] === "number" &&
+  typeof p[1] === "number" &&
+  Number.isFinite(p[0]) &&
+  Number.isFinite(p[1]) &&
+  Math.abs(p[0]) <= 180 &&
+  Math.abs(p[1]) <= 90;
+
+/** A closed linear ring: at least 4 finite [lng, lat] positions. */
+const isRing = (ring: unknown): boolean => Array.isArray(ring) && ring.length >= 4 && ring.every(isPosition);
+
+const isPolygonCoords = (polygon: unknown): boolean => Array.isArray(polygon) && polygon.length > 0 && polygon.every(isRing);
+
+/** True when every ring of the polygon(s) has usable coordinates, so map libraries won't fail drawing it. */
+export function hasValidCoordinates(geometry: AreaGeometry): boolean {
+  return geometry.type === "Polygon"
+    ? isPolygonCoords(geometry.coordinates)
+    : geometry.coordinates.length > 0 && geometry.coordinates.every(isPolygonCoords);
+}
+
 function rings(geometry: AreaGeometry): Position[][] {
   return geometry.type === "Polygon" ? geometry.coordinates : geometry.coordinates.flat();
 }
 
 /**
  * Validates and normalises an `engineProjectMap` FeatureCollection: keeps
- * polygon features only, upper-cases plot statuses and fills ids.
+ * polygon features with finite, in-range coordinates only, upper-cases plot
+ * statuses and fills ids.
  */
 export function normalizeProjectMap(input: unknown): ProjectMap {
   const fc = input as { type?: string; features?: unknown[] } | null;
@@ -31,7 +54,7 @@ export function normalizeProjectMap(input: unknown): ProjectMap {
   const features: Array<PlotFeature | BoundaryFeature> = [];
   for (const raw of fc.features) {
     const f = raw as { id?: string; geometry?: unknown; properties?: Record<string, unknown> } | null;
-    if (!f || !isAreaGeometry(f.geometry) || !f.properties) continue;
+    if (!f || !isAreaGeometry(f.geometry) || !f.properties || !hasValidCoordinates(f.geometry)) continue;
     const p = f.properties;
     if (p.kind === "project_boundary") {
       features.push({

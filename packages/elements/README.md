@@ -75,8 +75,8 @@ Simple settings work as attributes. The full configuration is the `config` prope
 | `selectable` | `selectable` | `all` | `all` or `available` (others are dimmed and cannot be opened). |
 | `details-layout` | `detailsLayout` | `auto` | `auto` (panel ≥ 640 px wide, bottom sheet below), `panel`, `sheet`, `none`. |
 | `details-fields` | `detailsFields` | | Comma-separated [detail fields](#detail-fields). |
-| `tile-url` | `tileUrl` | OpenStreetMap | XYZ tile URL for your own tile provider. |
-| `tile-attribution` | `tileAttribution` | | Attribution HTML for `tile-url`. |
+| `tile-url` | `tileUrl` | OpenStreetMap | XYZ tile URL (http or https) for your own tile provider. |
+| `tile-attribution` | `tileAttribution` | | Attribution for `tile-url`: text and http(s) links are kept, other HTML is removed. |
 | `google-api-key` | `googleApiKey` | | Your Google Maps JavaScript API key. |
 | `google-map-id` | `googleMapId` | | Optional Google Map ID. |
 | `scroll-wheel-zoom` | `scrollWheelZoom` | `false` | Zoom with the mouse wheel. |
@@ -137,7 +137,7 @@ CTAs are buttons in the plot details. Each one has an action:
 |---|---|
 | `inquiry` | Opens the built-in form and sends `engineSubmitInquiry` with the selected plot. `inquiryType` is `GENERAL`, `PLOT_PURCHASE` or `SITE_VISIT` (which asks for a visit date). |
 | `event` | Nothing built in: listen for `plotisha-cta-click` and run your own flow (your form, WhatsApp, a checkout). |
-| `link` | Opens `href`. `{plotId}`, `{plotNumber}`, `{blockNumber}`, `{projectId}` and `{projectSlug}` are filled in. |
+| `link` | Opens `href` (an http(s), `mailto:`, `tel:` or relative URL; `javascript:` and `data:` links are refused). `{plotId}`, `{plotNumber}`, `{blockNumber}`, `{projectId}` and `{projectSlug}` are filled in. CTA `color` and `textColor` must be CSS colours. |
 
 ```js
 map.config = {

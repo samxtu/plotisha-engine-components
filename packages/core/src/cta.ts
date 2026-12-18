@@ -2,6 +2,7 @@ import { EngineError } from "./errors";
 import type { EngineClient } from "./client";
 import type { FieldError, Inquiry, InquiryInput, InquiryType, PlotStatus } from "./types";
 import { INQUIRY_TYPES, PLOT_STATUSES } from "./types";
+import { isSafeCssColor, isSafeLinkUrl } from "./security";
 
 /** Optional inquiry form fields. Name and phone are always asked for. */
 export type InquiryField = "email" | "message" | "preferredVisitDate";
@@ -69,12 +70,20 @@ export function validateCtas(input: unknown): CtaValidation {
       }
     } else if (a.type === "link") {
       if (!a.href || typeof a.href !== "string") return errors.push(`${where}.action.href is required`);
+      if (!isSafeLinkUrl(a.href)) {
+        return errors.push(`${where}.action.href must be an http(s), mailto:, tel: or relative URL`);
+      }
+      if (a.target != null && a.target !== "_self" && a.target !== "_blank") {
+        return errors.push(`${where}.action.target must be "_self" or "_blank"`);
+      }
     } else if (a.type !== "event") {
       return errors.push(`${where}.action.type must be "inquiry", "event" or "link"`);
     }
     if (c.showFor && (!Array.isArray(c.showFor) || c.showFor.some((s) => !PLOT_STATUSES.includes(s)))) {
       return errors.push(`${where}.showFor must list AVAILABLE, RESERVED or SOLD`);
     }
+    if (c.color != null && !isSafeCssColor(c.color)) return errors.push(`${where}.color must be a CSS colour`);
+    if (c.textColor != null && !isSafeCssColor(c.textColor)) return errors.push(`${where}.textColor must be a CSS colour`);
     ids.add(c.id);
     ctas.push(c as CtaConfig);
   });
@@ -98,8 +107,12 @@ export interface LinkContext {
   projectSlug?: string | null;
 }
 
-/** Fills {plotId} {plotNumber} {blockNumber} {projectId} {projectSlug} in a link CTA's href. */
+/**
+ * Fills {plotId} {plotNumber} {blockNumber} {projectId} {projectSlug} in a link CTA's href.
+ * Returns "about:blank" for links that are not http(s), mailto:, tel: or relative.
+ */
 export function resolveLinkHref(href: string, ctx: LinkContext): string {
+  if (!isSafeLinkUrl(href)) return "about:blank";
   const values: Record<string, string> = {
     plotId: ctx.plotId,
     plotNumber: ctx.plotNumber,

@@ -1,4 +1,4 @@
-import type { CtaConfig, PlotStatus } from "@plotisha/engine-core";
+import { isSafeResourceUrl, type CtaConfig, type PlotStatus } from "@plotisha/engine-core";
 
 export type MapProvider = "osm" | "google";
 export type DetailsLayout = "auto" | "panel" | "sheet" | "none";
@@ -35,7 +35,7 @@ export const DEFAULT_DETAIL_FIELDS: readonly DetailField[] = ["images", "price",
 export interface TileConfig {
   /** XYZ tile URL, e.g. https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png */
   url: string;
-  /** Required by most tile providers. HTML is allowed. */
+  /** Required by most tile providers. Text and http(s) links (<a href>) are kept; other HTML is removed. */
   attribution: string;
   maxZoom?: number;
   subdomains?: string;
@@ -105,6 +105,44 @@ export const OSM_TILES: Required<TileConfig> = {
   maxZoom: 19,
   subdomains: "abc",
 };
+
+/**
+ * Keeps the text and http(s) links of tile attribution HTML and removes everything
+ * else (scripts, event handlers, images, styles). Map libraries insert attribution
+ * with innerHTML, so it is cleaned first. Links open in a new tab with rel="noopener noreferrer".
+ */
+export function sanitizeAttribution(html: string | null | undefined): string {
+  if (!html) return "";
+  if (typeof document === "undefined") return "";
+  // <template> content is inert: nothing in it runs or loads while it is parsed.
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  const out = document.createElement("div");
+  const copy = (from: Node, to: Node) => {
+    from.childNodes.forEach((node) => {
+      if (node.nodeType === 3) {
+        to.appendChild(document.createTextNode(node.textContent ?? ""));
+      } else if (node.nodeType === 1) {
+        const el = node as Element;
+        const tag = el.tagName.toLowerCase();
+        if (tag === "script" || tag === "style" || tag === "template" || tag === "noscript") return;
+        const href = el.getAttribute("href");
+        if (tag === "a" && href && isSafeResourceUrl(href)) {
+          const a = document.createElement("a");
+          a.setAttribute("href", href);
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener noreferrer");
+          copy(el, a);
+          to.appendChild(a);
+        } else {
+          copy(el, to); // keep the words, drop the tag
+        }
+      }
+    });
+  };
+  copy(template.content, out);
+  return out.innerHTML;
+}
 
 /** Parses a JSON attribute; invalid JSON returns undefined (and warns). */
 export function parseJsonAttribute<T>(name: string, value: string | null): T | undefined {

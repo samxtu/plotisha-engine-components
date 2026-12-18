@@ -1,5 +1,6 @@
-import type { BoundaryFeature, Bounds, PlotFeature } from "@plotisha/engine-core";
+import { boundsOf, type BoundaryFeature, type Bounds, type PlotFeature } from "@plotisha/engine-core";
 import type { MapRenderer, RendererFactory, RendererOptions, RendererStyle } from "../renderer";
+import { sameIdSet } from "./shared";
 
 /* Minimal typings for the parts of the Google Maps JavaScript API we use. */
 type GMap = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -58,24 +59,36 @@ export const googleRenderer: RendererFactory = {
       maxZoom: view.maxZoom,
     });
 
-    const apply = () =>
-      map.data.setStyle((feature: GFeature) => {
-        if (feature.getProperty("kind") === "project_boundary") {
-          return { clickable: false, fillOpacity: 0, strokeColor: style.boundaryColor, strokeWeight: 2 };
-        }
-        const id = String(feature.getId());
-        const status = String(feature.getProperty("status")) as keyof RendererStyle["statusColors"];
-        const dimmed = emphasis !== null && !emphasis.has(id);
-        const selected = id === selectedId;
-        const hovered = id === hoveredId;
-        return {
-          fillColor: style.statusColors[status] ?? "#94a3b8",
-          fillOpacity: dimmed ? style.dimmedOpacity : selected ? Math.min(0.9, style.plotOpacity + 0.25) : style.plotOpacity,
-          strokeColor: selected ? style.selectedStroke : hovered ? style.hoverStroke : style.plotStroke,
-          strokeWeight: selected ? style.selectedWidth : hovered ? 2 : 0.8,
-          zIndex: selected ? 3 : hovered ? 2 : 1,
-        };
-      });
+    const styleFor = (feature: GFeature) => {
+      if (feature.getProperty("kind") === "project_boundary") {
+        return { clickable: false, fillOpacity: 0, strokeColor: style.boundaryColor, strokeWeight: 2 };
+      }
+      const id = String(feature.getId());
+      const status = String(feature.getProperty("status")) as keyof RendererStyle["statusColors"];
+      const dimmed = emphasis !== null && !emphasis.has(id);
+      const selected = id === selectedId;
+      const hovered = id === hoveredId;
+      return {
+        fillColor: style.statusColors[status] ?? "#94a3b8",
+        fillOpacity: dimmed ? style.dimmedOpacity : selected ? Math.min(0.9, style.plotOpacity + 0.25) : style.plotOpacity,
+        strokeColor: selected ? style.selectedStroke : hovered ? style.hoverStroke : style.plotStroke,
+        strokeWeight: selected ? style.selectedWidth : hovered ? 2 : 0.8,
+        zIndex: selected ? 3 : hovered ? 2 : 1,
+      };
+    };
+
+    /** Restyles every feature: only for data, colour or filter changes. */
+    const apply = () => {
+      map.data.revertStyle();
+      map.data.setStyle(styleFor);
+    };
+
+    /** Restyles one plot: hover and selection touch two features, not the whole project. */
+    const restyle = (id: string | null) => {
+      if (!id) return;
+      const feature = map.data.getFeatureById(id);
+      if (feature) map.data.overrideStyle(feature, styleFor(feature));
+    };
 
     map.data.addListener("click", (e: { feature: GFeature }) => {
       if (e.feature.getProperty("kind") === "plot") options.onPlotClick(String(e.feature.getId()));
@@ -95,16 +108,13 @@ export const googleRenderer: RendererFactory = {
         map.data.addGeoJson({ type: "FeatureCollection", features }, { idPropertyName: "id" });
         plotBounds = new Map();
         for (const p of plots) {
-          let s = Infinity, w = Infinity, n = -Infinity, e = -Infinity;
-          const coords = p.geometry.type === "Polygon" ? p.geometry.coordinates : p.geometry.coordinates.flat();
-          for (const ring of coords) for (const [lng, lat] of ring) {
-            s = Math.min(s, lat); n = Math.max(n, lat); w = Math.min(w, lng); e = Math.max(e, lng);
-          }
-          plotBounds.set(p.id, [[s, w], [n, e]]);
+          const b = boundsOf(p.geometry);
+          if (b) plotBounds.set(p.id, b);
         }
         apply();
       },
       setEmphasis(ids) {
+        if (sameIdSet(emphasis, ids)) return;
         emphasis = ids;
         apply();
       },
@@ -113,8 +123,10 @@ export const googleRenderer: RendererFactory = {
         apply();
       },
       setSelected(id, opts = {}) {
+        const previous = selectedId;
         selectedId = id;
-        apply();
+        restyle(previous);
+        restyle(id);
         const b = id ? plotBounds.get(id) : undefined;
         if (b && opts.focus) {
           const inset = opts.inset ?? { top: 0, right: 0, bottom: 0, left: 0 };
@@ -128,8 +140,10 @@ export const googleRenderer: RendererFactory = {
         }
       },
       setHovered(id) {
+        const previous = hoveredId;
         hoveredId = id;
-        apply();
+        restyle(previous);
+        restyle(id);
       },
       fit(bounds: Bounds, padding: number) {
         map.fitBounds(toLatLngBounds(bounds), padding);
