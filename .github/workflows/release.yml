@@ -1,14 +1,16 @@
 name: Release
 
 # Publishes to npm only when started by hand (Actions → Release → Run workflow).
-# Needs the NPM_TOKEN repository secret (an npm automation token with publish
-# access to the @plotisha scope).
+# Uses npm Trusted Publishing (GitHub OIDC): no npm token is stored. Once per
+# package, on npmjs.com → package → Settings → Trusted publishing, add GitHub
+# Actions with repository samxtu/plotisha-engine-components and workflow
+# release.yml. Provenance is attached automatically.
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
-  id-token: write # npm provenance
+  id-token: write
 
 jobs:
   release:
@@ -22,15 +24,15 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
 
+      - name: npm with Trusted Publishing support
+        run: npm install -g npm@latest
+
       - run: npm ci
       - run: npm run build
       - run: npm test
 
       - name: Publish changed packages
         run: npx changeset publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"
 
       - name: Push release tags
         run: git push --follow-tags

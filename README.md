@@ -100,7 +100,7 @@ The three packages share one version (Changesets, `fixed`):
 
 1. `npm run changeset`, then describe the change.
 2. `npm run version-packages`, then commit.
-3. Run the **Release** workflow by hand (it needs the `NPM_TOKEN` secret), or run `npm run release` locally.
+3. Run the **Release** workflow by hand. It publishes with npm Trusted Publishing, so no token is stored: add the workflow once per package under npmjs.com → Settings → Trusted publishing. Or publish from a maintainer's machine with `scripts/publish.ps1`, approving each package in the browser.
 
 ### Compatibility
 
