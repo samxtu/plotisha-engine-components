@@ -1,15 +1,25 @@
 name: Release
 
-# Publishes to npm only when started by hand (Actions → Release → Run workflow).
-# Uses npm Trusted Publishing (GitHub OIDC): no npm token is stored. Once per
-# package, on npmjs.com → package → Settings → Trusted publishing, add GitHub
-# Actions with repository samxtu/plotisha-engine-components and workflow
-# release.yml. Provenance is attached automatically.
+# Automatic releases with Changesets and npm Trusted Publishing (no npm token):
+# 1. A pull request that changes a package includes a changeset (`npm run changeset`).
+# 2. On every push to main this workflow opens or updates a "Version packages"
+#    pull request that bumps versions and changelogs.
+# 3. Merging that pull request runs this workflow again, which publishes the new
+#    versions to npm with provenance and pushes the git tags.
+#
+# One-time setup on npmjs.com (needs 2FA, done by a package owner): each package →
+# Settings → Trusted publishing → GitHub Actions, repository
+# samxtu/plotisha-engine-components, workflow release.yml.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+
+concurrency: release-${{ github.ref }}
 
 permissions:
   contents: write
+  pull-requests: write
   id-token: write
 
 jobs:
@@ -31,8 +41,13 @@ jobs:
       - run: npm run build
       - run: npm test
 
-      - name: Publish changed packages
-        run: npx changeset publish
-
-      - name: Push release tags
-        run: git push --follow-tags
+      - name: Version pull request or publish
+        uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+          publish: npx changeset publish
+          commit: "Version packages"
+          title: "Version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"

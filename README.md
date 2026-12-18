@@ -96,11 +96,13 @@ npm run examples:install && npx playwright test   # the five example apps in Chr
 
 ### Releasing
 
-The three packages share one version (Changesets, `fixed`):
+Releases are automatic. The three packages share one version (Changesets, `fixed`):
 
-1. `npm run changeset`, then describe the change.
-2. `npm run version-packages`, then commit.
-3. Run the **Release** workflow by hand. It publishes with npm Trusted Publishing, so no token is stored: add the workflow once per package under npmjs.com → Settings → Trusted publishing. Or publish from a maintainer's machine with `scripts/publish.ps1`, approving each package in the browser.
+1. In your pull request, run `npm run changeset` and describe the change (patch, minor or major).
+2. When it merges, the **Release** workflow opens a **Version packages** pull request that bumps versions and changelogs.
+3. Merging that pull request publishes to npm with provenance, through npm Trusted Publishing (no npm token is stored), and pushes the git tags.
+
+The fallback for maintainers is `scripts/publish.ps1`, which publishes from your machine and asks you to approve each package in the browser.
 
 ### Compatibility
 
