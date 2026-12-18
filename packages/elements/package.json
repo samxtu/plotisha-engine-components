@@ -1,0 +1,50 @@
+{
+  "name": "@plotisha/engine-elements",
+  "version": "0.1.0",
+  "description": "Web Components for Plotisha Engine: an interactive plot map, plot details and inquiry CTAs for any website or framework.",
+  "license": "MIT",
+  "author": "Plotisha Network Limited",
+  "homepage": "https://plotisha.tech/docs/components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samxtu/plotisha-engine-components.git",
+    "directory": "packages/elements"
+  },
+  "bugs": "https://github.com/samxtu/plotisha-engine-components/issues",
+  "keywords": ["plotisha", "plotisha-engine", "web-components", "custom-elements", "lit", "leaflet", "map", "gis", "real-estate", "plots"],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./google": { "types": "./dist/google.d.ts", "default": "./dist/google.js" },
+    "./custom-elements.json": "./custom-elements.json",
+    "./cdn/*": "./dist/cdn/*",
+    "./package.json": "./package.json"
+  },
+  "customElements": "custom-elements.json",
+  "sideEffects": ["./dist/index.js", "./dist/google.js", "./dist/cdn/*", "./dist/chunk-*.js"],
+  "files": ["dist", "custom-elements.json", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup && npm run analyze",
+    "analyze": "cem analyze --litelement --globs \"src/*.ts\" --exclude \"src/*.test.ts\" --outdir .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@plotisha/engine-core": "0.1.0",
+    "leaflet": "^1.9.4",
+    "lit": "^3.3.0"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.10.4",
+    "@types/geojson": "^7946.0.16",
+    "@types/leaflet": "^1.9.20",
+    "happy-dom": "^20.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "publishConfig": { "access": "public" }
+}

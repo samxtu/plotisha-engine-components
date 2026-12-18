@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tgz
+.tarballs/
+test-results/
+playwright-report/
+examples/*/node_modules/
+examples/*/dist/
+examples/*/.angular/
+examples/*/.svelte-kit/
+.DS_Store
+*.log

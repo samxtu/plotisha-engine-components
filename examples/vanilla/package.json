@@ -1,0 +1,8 @@
+{
+  "name": "plotisha-example-vanilla",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview --port 4301 --strictPort" },
+  "dependencies": { "@plotisha/engine-elements": "^0.1.0" },
+  "devDependencies": { "vite": "^7.3.0" }
+}

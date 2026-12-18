@@ -1,0 +1,40 @@
+{
+  "name": "plotisha-engine-components",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Plotisha Engine frontend components: a framework-independent core, Web Components and a React adapter.",
+  "license": "MIT",
+  "author": "Plotisha Network Limited",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samxtu/plotisha-engine-components.git"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/elements",
+    "packages/react"
+  ],
+  "scripts": {
+    "build": "npm run build -w @plotisha/engine-core && npm run build -w @plotisha/engine-elements && npm run build -w @plotisha/engine-react",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "pack:all": "node scripts/pack.mjs",
+    "check:schema": "node scripts/check-schema.mjs",
+    "manifest": "node scripts/manifest.mjs",
+    "examples:install": "node scripts/install-examples.mjs",
+    "e2e": "playwright test",
+    "size": "node scripts/size.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@changesets/cli": "^2.29.7",
+    "@playwright/test": "^1.57.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

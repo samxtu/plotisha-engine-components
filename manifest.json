@@ -1,0 +1,347 @@
+{
+  "version": "0.1.0",
+  "packages": [
+    "@plotisha/engine-core",
+    "@plotisha/engine-elements",
+    "@plotisha/engine-react"
+  ],
+  "endpoint": "https://api.plotisha.tech/engine/graphql",
+  "keyHeader": "X-Plotisha-Engine-Key",
+  "keyPrefixes": [
+    "pk_test_",
+    "pk_live_",
+    "pe_test_",
+    "pe_live_"
+  ],
+  "publishableOperations": [
+    "engineCompany",
+    "engineProjects",
+    "engineProject",
+    "enginePlots",
+    "enginePlot",
+    "engineProjectMap",
+    "engineSubmitInquiry"
+  ],
+  "queries": [
+    "engineClient",
+    "engineCompany",
+    "engineInquiry",
+    "enginePlot",
+    "enginePlots",
+    "engineProject",
+    "engineProjectMap",
+    "engineProjectVerification",
+    "engineProjects"
+  ],
+  "mutations": [
+    "engineAddPlotImage",
+    "engineBookPlot",
+    "engineCreateClient",
+    "engineCreateProject",
+    "engineDeleteTestData",
+    "engineRequestVerification",
+    "engineSubmitInquiry",
+    "engineUpdateInquiry",
+    "engineUpdatePlot",
+    "engineUpdateProject",
+    "engineUploadProjectDocument"
+  ],
+  "plotStatuses": [
+    "AVAILABLE",
+    "RESERVED",
+    "SOLD"
+  ],
+  "inquiryTypes": [
+    "GENERAL",
+    "PLOT_PURCHASE",
+    "SITE_VISIT"
+  ],
+  "elements": {
+    "plotisha-inquiry-form": {
+      "attributes": [
+        "plot-label"
+      ],
+      "properties": [
+        "cta",
+        "plotLabel",
+        "submitHandler"
+      ],
+      "methods": [],
+      "events": [
+        "plotisha-form-close"
+      ],
+      "cssProperties": [],
+      "cssParts": [
+        "form",
+        "input",
+        "message"
+      ]
+    },
+    "plotisha-legend": {
+      "attributes": [
+        "for"
+      ],
+      "properties": [
+        "for",
+        "view"
+      ],
+      "methods": [],
+      "events": [],
+      "cssProperties": [],
+      "cssParts": [
+        "legend"
+      ]
+    },
+    "plotisha-map": {
+      "attributes": [
+        "api-key",
+        "project",
+        "endpoint",
+        "provider",
+        "selected-plot",
+        "details-layout",
+        "details-fields",
+        "legend",
+        "selectable",
+        "tile-url",
+        "tile-attribution",
+        "google-api-key",
+        "google-map-id",
+        "scroll-wheel-zoom",
+        "status-colors",
+        "ctas",
+        "currency",
+        "locale"
+      ],
+      "properties": [
+        "apiKey",
+        "project",
+        "endpoint",
+        "provider",
+        "selectedPlot",
+        "detailsLayout",
+        "detailsFields",
+        "legend",
+        "selectable",
+        "tileUrl",
+        "tileAttribution",
+        "googleApiKey",
+        "googleMapId",
+        "scrollWheelZoom",
+        "statusColors",
+        "ctas",
+        "currency",
+        "locale",
+        "config"
+      ],
+      "methods": [
+        "selectPlot",
+        "clearSelection",
+        "fitProject",
+        "refresh",
+        "getState"
+      ],
+      "events": [
+        "plotisha-ready",
+        "plotisha-error",
+        "plotisha-plot-select",
+        "plotisha-plot-deselect",
+        "plotisha-cta-click",
+        "plotisha-inquiry-submit",
+        "plotisha-inquiry-success",
+        "plotisha-inquiry-error"
+      ],
+      "cssProperties": [
+        "--plotisha-height",
+        "--plotisha-color-primary",
+        "--plotisha-color-on-primary",
+        "--plotisha-color-secondary",
+        "--plotisha-status-available",
+        "--plotisha-status-reserved",
+        "--plotisha-status-sold",
+        "--plotisha-plot-opacity",
+        "--plotisha-plot-stroke",
+        "--plotisha-selected-stroke",
+        "--plotisha-selected-width",
+        "--plotisha-boundary-color",
+        "--plotisha-font-family",
+        "--plotisha-font-size",
+        "--plotisha-radius",
+        "--plotisha-space",
+        "--plotisha-panel-bg",
+        "--plotisha-panel-text",
+        "--plotisha-panel-muted",
+        "--plotisha-panel-width",
+        "--plotisha-panel-shadow",
+        "--plotisha-cta-radius",
+        "--plotisha-sheet-max-height",
+        "--plotisha-focus-ring",
+        "--plotisha-color-on-secondary",
+        "--plotisha-color-error",
+        "--plotisha-color-success",
+        "--plotisha-panel-border",
+        "--plotisha-input-bg",
+        "--plotisha-map-radius",
+        "--plotisha-hover-stroke",
+        "--plotisha-dimmed-opacity"
+      ],
+      "cssParts": [
+        "frame",
+        "map",
+        "details",
+        "overlay"
+      ]
+    },
+    "plotisha-plot-details": {
+      "attributes": [
+        "for"
+      ],
+      "properties": [
+        "for",
+        "view",
+        "host"
+      ],
+      "methods": [],
+      "events": [],
+      "cssProperties": [],
+      "cssParts": [
+        "panel",
+        "title",
+        "status",
+        "images",
+        "field",
+        "cta",
+        "cta-primary",
+        "cta-secondary",
+        "close"
+      ]
+    }
+  },
+  "config": {
+    "PlotishaMapConfig": [
+      "apiKey",
+      "project",
+      "endpoint",
+      "provider",
+      "tiles",
+      "google",
+      "view",
+      "statusColors",
+      "statusLabels",
+      "selectable",
+      "selectedPlot",
+      "details",
+      "ctas",
+      "legend"
+    ],
+    "ViewConfig": [
+      "fit",
+      "padding",
+      "center",
+      "zoom",
+      "minZoom",
+      "maxZoom",
+      "scrollWheelZoom",
+      "focusZoom"
+    ],
+    "DetailsConfig": [
+      "layout",
+      "fields",
+      "showImages",
+      "currency",
+      "locale"
+    ],
+    "TileConfig": [
+      "url",
+      "attribution",
+      "maxZoom",
+      "subdomains"
+    ],
+    "GoogleConfig": [
+      "apiKey",
+      "mapId",
+      "mapType"
+    ],
+    "CtaConfig": [
+      "id",
+      "label",
+      "action",
+      "variant",
+      "color",
+      "textColor",
+      "showFor",
+      "order",
+      "hidden"
+    ],
+    "ctaActionTypes": [
+      "inquiry",
+      "event",
+      "link"
+    ],
+    "ctaVariants": [
+      "primary",
+      "secondary",
+      "outline",
+      "ghost"
+    ],
+    "inquiryFields": [
+      "email",
+      "message",
+      "preferredVisitDate"
+    ],
+    "detailFields": [
+      "plotNumber",
+      "blockNumber",
+      "status",
+      "price",
+      "areaSize",
+      "calculatedAreaSize",
+      "plotUsage",
+      "location",
+      "project",
+      "paymentTemplate",
+      "images"
+    ],
+    "detailsLayouts": [
+      "auto",
+      "panel",
+      "sheet",
+      "none"
+    ],
+    "providers": [
+      "osm",
+      "google"
+    ]
+  },
+  "react": {
+    "components": [
+      "PlotishaMap",
+      "PlotishaPlotDetails",
+      "PlotishaLegend"
+    ],
+    "props": [
+      "apiKey",
+      "project",
+      "endpoint",
+      "provider",
+      "googleApiKey",
+      "googleMapId",
+      "selectedPlot",
+      "detailsLayout",
+      "legend",
+      "scrollWheelZoom",
+      "config",
+      "id",
+      "className",
+      "style",
+      "onReady",
+      "onError",
+      "onPlotSelect",
+      "onPlotDeselect",
+      "onCtaClick",
+      "onInquirySubmit",
+      "onInquirySuccess",
+      "onInquiryError"
+    ]
+  }
+}

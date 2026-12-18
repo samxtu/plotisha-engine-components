@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Schema check
+        run: npm run check:schema
+
+      - name: Bundle size budget
+        run: npm run size
+
+      - name: Name manifest is up to date
+        run: |
+          npm run manifest
+          git diff --exit-code manifest.json
+
+      - name: Pack
+        run: npm run pack:all
+
+      - name: Install and build the five examples from the packed tarballs
+        run: npm run examples:install
+
+      - name: Browser tests (vanilla, React, Vue, Svelte, Angular)
+        run: npx playwright test
+        env:
+          PW_CHANNEL: chrome
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results

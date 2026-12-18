@@ -1,0 +1,2306 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/cdn-google.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/index"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/google"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/cdn.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/index"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/config.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "DETAIL_FIELDS",
+          "type": {
+            "text": "readonly DetailField[]"
+          },
+          "default": "[ \"plotNumber\", \"blockNumber\", \"status\", \"price\", \"areaSize\", \"calculatedAreaSize\", \"plotUsage\", \"location\", \"project\", \"paymentTemplate\", \"images\", ]"
+        },
+        {
+          "kind": "variable",
+          "name": "DEFAULT_DETAIL_FIELDS",
+          "type": {
+            "text": "readonly DetailField[]"
+          },
+          "default": "[\"images\", \"price\", \"areaSize\", \"plotUsage\", \"location\", \"paymentTemplate\"]"
+        },
+        {
+          "kind": "variable",
+          "name": "OSM_TILES",
+          "type": {
+            "text": "Required<TileConfig>"
+          },
+          "default": "{ url: \"https://tile.openstreetmap.org/{z}/{x}/{y}.png\", attribution: '&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors', maxZoom: 19, subdomains: \"abc\", }"
+        },
+        {
+          "kind": "function",
+          "name": "parseJsonAttribute",
+          "return": {
+            "type": {
+              "text": "T | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | null"
+              }
+            }
+          ],
+          "description": "Parses a JSON attribute; invalid JSON returns undefined (and warns)."
+        },
+        {
+          "kind": "function",
+          "name": "validDetailFields",
+          "return": {
+            "type": {
+              "text": "DetailField[] | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "fields",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "DETAIL_FIELDS",
+          "declaration": {
+            "name": "DETAIL_FIELDS",
+            "module": "src/config.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DEFAULT_DETAIL_FIELDS",
+          "declaration": {
+            "name": "DEFAULT_DETAIL_FIELDS",
+            "module": "src/config.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "OSM_TILES",
+          "declaration": {
+            "name": "OSM_TILES",
+            "module": "src/config.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseJsonAttribute",
+          "declaration": {
+            "name": "parseJsonAttribute",
+            "module": "src/config.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "validDetailFields",
+          "declaration": {
+            "name": "validDetailFields",
+            "module": "src/config.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/events.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "PlotishaEvents",
+          "type": {
+            "text": "{\n  ready: \"plotisha-ready\",\n  error: \"plotisha-error\",\n  plotSelect: \"plotisha-plot-select\",\n  plotDeselect: \"plotisha-plot-deselect\",\n  ctaClick: \"plotisha-cta-click\",\n  inquirySubmit: \"plotisha-inquiry-submit\",\n  inquirySuccess: \"plotisha-inquiry-success\",\n  inquiryError: \"plotisha-inquiry-error\",\n}"
+          },
+          "default": "{ ready: \"plotisha-ready\", error: \"plotisha-error\", plotSelect: \"plotisha-plot-select\", plotDeselect: \"plotisha-plot-deselect\", ctaClick: \"plotisha-cta-click\", inquirySubmit: \"plotisha-inquiry-submit\", inquirySuccess: \"plotisha-inquiry-success\", inquiryError: \"plotisha-inquiry-error\", }",
+          "description": "Event names dispatched by `<plotisha-map>`. All bubble and cross shadow roots."
+        },
+        {
+          "kind": "function",
+          "name": "emit",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "target",
+              "type": {
+                "text": "EventTarget"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "K"
+              }
+            },
+            {
+              "name": "detail",
+              "type": {
+                "text": "PlotishaEventMap[K][\"detail\"]"
+              }
+            },
+            {
+              "name": "cancelable",
+              "default": "false"
+            }
+          ],
+          "description": "Dispatches a bubbling, composed event. Returns false when a listener called preventDefault()."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PlotishaEvents",
+          "declaration": {
+            "name": "PlotishaEvents",
+            "module": "src/events.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "emit",
+          "declaration": {
+            "name": "emit",
+            "module": "src/events.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/google.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "googleRenderer",
+          "declaration": {
+            "name": "googleRenderer",
+            "module": "src/google.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/index.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "VERSION",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"0.1.0\""
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "VERSION",
+          "declaration": {
+            "name": "VERSION",
+            "module": "src/index.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "name",
+          "declaration": {
+            "name": "ctor",
+            "module": "src/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaInquiryForm",
+          "declaration": {
+            "name": "PlotishaInquiryForm",
+            "module": "src/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaLegend",
+          "declaration": {
+            "name": "PlotishaLegend",
+            "module": "src/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaMap",
+          "declaration": {
+            "name": "PlotishaMap",
+            "module": "src/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaPlotDetails",
+          "declaration": {
+            "name": "PlotishaPlotDetails",
+            "module": "src/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "InquirySubmitResult",
+          "declaration": {
+            "name": "InquirySubmitResult",
+            "module": "./inquiry-form"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LegendView",
+          "declaration": {
+            "name": "LegendView",
+            "module": "./legend"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CtaOutcome",
+          "declaration": {
+            "name": "CtaOutcome",
+            "module": "./plot-details"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotDetailsView",
+          "declaration": {
+            "name": "PlotDetailsView",
+            "module": "./plot-details"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DEFAULT_DETAIL_FIELDS",
+          "declaration": {
+            "name": "DEFAULT_DETAIL_FIELDS",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DETAIL_FIELDS",
+          "declaration": {
+            "name": "DETAIL_FIELDS",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "OSM_TILES",
+          "declaration": {
+            "name": "OSM_TILES",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DetailField",
+          "declaration": {
+            "name": "DetailField",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DetailsConfig",
+          "declaration": {
+            "name": "DetailsConfig",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DetailsLayout",
+          "declaration": {
+            "name": "DetailsLayout",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "GoogleConfig",
+          "declaration": {
+            "name": "GoogleConfig",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapProvider",
+          "declaration": {
+            "name": "MapProvider",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaMapConfig",
+          "declaration": {
+            "name": "PlotishaMapConfig",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TileConfig",
+          "declaration": {
+            "name": "TileConfig",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ViewConfig",
+          "declaration": {
+            "name": "ViewConfig",
+            "module": "./config"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaEvents",
+          "declaration": {
+            "name": "PlotishaEvents",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotRef",
+          "declaration": {
+            "name": "PlotRef",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaCtaClickDetail",
+          "declaration": {
+            "name": "PlotishaCtaClickDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaErrorDetail",
+          "declaration": {
+            "name": "PlotishaErrorDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaEventMap",
+          "declaration": {
+            "name": "PlotishaEventMap",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaInquiryErrorDetail",
+          "declaration": {
+            "name": "PlotishaInquiryErrorDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaInquirySubmitDetail",
+          "declaration": {
+            "name": "PlotishaInquirySubmitDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaInquirySuccessDetail",
+          "declaration": {
+            "name": "PlotishaInquirySuccessDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaPlotDeselectDetail",
+          "declaration": {
+            "name": "PlotishaPlotDeselectDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaPlotSelectDetail",
+          "declaration": {
+            "name": "PlotishaPlotSelectDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotishaReadyDetail",
+          "declaration": {
+            "name": "PlotishaReadyDetail",
+            "module": "./events"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerRenderer",
+          "declaration": {
+            "name": "registerRenderer",
+            "module": "./renderer"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapRenderer",
+          "declaration": {
+            "name": "MapRenderer",
+            "module": "./renderer"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RendererFactory",
+          "declaration": {
+            "name": "RendererFactory",
+            "module": "./renderer"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RendererOptions",
+          "declaration": {
+            "name": "RendererOptions",
+            "module": "./renderer"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RendererStyle",
+          "declaration": {
+            "name": "RendererStyle",
+            "module": "./renderer"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CtaAction",
+          "declaration": {
+            "name": "CtaAction",
+            "module": "@plotisha/engine-core"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CtaConfig",
+          "declaration": {
+            "name": "CtaConfig",
+            "module": "@plotisha/engine-core"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CtaVariant",
+          "declaration": {
+            "name": "CtaVariant",
+            "module": "@plotisha/engine-core"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PlotStatus",
+          "declaration": {
+            "name": "PlotStatus",
+            "module": "@plotisha/engine-core"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "InquiryType",
+          "declaration": {
+            "name": "InquiryType",
+            "module": "@plotisha/engine-core"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/inquiry-form.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Built-in inquiry form for a CTA whose action type is \"inquiry\". Used inside the\nplot details; you rarely place it yourself.",
+          "name": "PlotishaInquiryForm",
+          "cssParts": [
+            {
+              "description": "The form.",
+              "name": "form"
+            },
+            {
+              "description": "Every input and textarea.",
+              "name": "input"
+            },
+            {
+              "description": "Success and error messages.",
+              "name": "message"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "cta",
+              "privacy": "public",
+              "type": {
+                "text": "CtaConfig | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "plotLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "plot-label"
+            },
+            {
+              "kind": "field",
+              "name": "submitHandler",
+              "privacy": "public",
+              "type": {
+                "text": "(values: InquiryFormValues) => Promise<InquirySubmitResult> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_values",
+              "privacy": "private",
+              "type": {
+                "text": "InquiryFormValues"
+              },
+              "default": "{ name: \"\", phone: \"\" }",
+              "attribute": "_values"
+            },
+            {
+              "kind": "field",
+              "name": "_errors",
+              "privacy": "private",
+              "type": {
+                "text": "FieldError[]"
+              },
+              "default": "[]",
+              "attribute": "_errors"
+            },
+            {
+              "kind": "field",
+              "name": "_status",
+              "privacy": "private",
+              "type": {
+                "text": "\"idle\" | \"submitting\" | \"success\" | \"error\""
+              },
+              "default": "\"idle\"",
+              "attribute": "_status"
+            },
+            {
+              "kind": "field",
+              "name": "_message",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_message"
+            },
+            {
+              "kind": "field",
+              "name": "action",
+              "type": {
+                "text": "InquiryAction | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the form (used when another plot is selected)."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "errorFor",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "field",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onInput",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "field",
+                  "type": {
+                    "text": "keyof InquiryFormValues"
+                  }
+                },
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onSubmit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "cancel",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "plotisha-form-close",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "plot-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "plotLabel"
+            },
+            {
+              "name": "_values",
+              "type": {
+                "text": "InquiryFormValues"
+              },
+              "default": "{ name: \"\", phone: \"\" }",
+              "fieldName": "_values"
+            },
+            {
+              "name": "_errors",
+              "type": {
+                "text": "FieldError[]"
+              },
+              "default": "[]",
+              "fieldName": "_errors"
+            },
+            {
+              "name": "_status",
+              "type": {
+                "text": "\"idle\" | \"submitting\" | \"success\" | \"error\""
+              },
+              "default": "\"idle\"",
+              "fieldName": "_status"
+            },
+            {
+              "name": "_message",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_message"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true
+        },
+        {
+          "kind": "variable",
+          "name": "id",
+          "default": "`pe-${field}`"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PlotishaInquiryForm",
+          "declaration": {
+            "name": "PlotishaInquiryForm",
+            "module": "src/inquiry-form.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/legend.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Status colours with plot counts. Shown inside the map with the `legend`\nattribute, or anywhere with `<plotisha-legend for=\"MAP_ELEMENT_ID\">`.",
+          "name": "PlotishaLegend",
+          "cssParts": [
+            {
+              "description": "The legend list.",
+              "name": "legend"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "for",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "for"
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "privacy": "public",
+              "type": {
+                "text": "LegendView | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "detach",
+              "type": {
+                "text": "() => void | undefined"
+              },
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "for"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PlotishaLegend",
+          "declaration": {
+            "name": "PlotishaLegend",
+            "module": "src/legend.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/map.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Interactive map of one Plotisha Engine project: plot boundaries coloured by\nstatus, selection, a plot details panel (bottom sheet on small screens) and\nconfigurable calls to action.",
+          "name": "PlotishaMap",
+          "cssProperties": [
+            {
+              "description": "Map height. Default 480px.",
+              "name": "--plotisha-height"
+            },
+            {
+              "description": "Primary CTA background. Default #047857.",
+              "name": "--plotisha-color-primary"
+            },
+            {
+              "description": "Primary CTA text. Default #ffffff.",
+              "name": "--plotisha-color-on-primary"
+            },
+            {
+              "description": "Secondary CTA background. Default #1e293b.",
+              "name": "--plotisha-color-secondary"
+            },
+            {
+              "description": "Fill for AVAILABLE plots. Default #10b981.",
+              "name": "--plotisha-status-available"
+            },
+            {
+              "description": "Fill for RESERVED plots. Default #f59e0b.",
+              "name": "--plotisha-status-reserved"
+            },
+            {
+              "description": "Fill for SOLD plots. Default #f43f5e.",
+              "name": "--plotisha-status-sold"
+            },
+            {
+              "description": "Plot fill opacity, 0 to 1. Default 0.6.",
+              "name": "--plotisha-plot-opacity"
+            },
+            {
+              "description": "Plot outline. Default #ffffff.",
+              "name": "--plotisha-plot-stroke"
+            },
+            {
+              "description": "Selected plot outline. Default #0f172a.",
+              "name": "--plotisha-selected-stroke"
+            },
+            {
+              "description": "Selected plot outline width in px. Default 3.",
+              "name": "--plotisha-selected-width"
+            },
+            {
+              "description": "Project boundary line. Default #0284c7.",
+              "name": "--plotisha-boundary-color"
+            },
+            {
+              "description": "Font. Default system-ui.",
+              "name": "--plotisha-font-family"
+            },
+            {
+              "description": "Base font size. Default 14px.",
+              "name": "--plotisha-font-size"
+            },
+            {
+              "description": "Corner radius. Default 12px.",
+              "name": "--plotisha-radius"
+            },
+            {
+              "description": "Inner spacing. Default 16px.",
+              "name": "--plotisha-space"
+            },
+            {
+              "description": "Details background. Default #ffffff.",
+              "name": "--plotisha-panel-bg"
+            },
+            {
+              "description": "Details text. Default #0f172a.",
+              "name": "--plotisha-panel-text"
+            },
+            {
+              "description": "Secondary text. Default #475569.",
+              "name": "--plotisha-panel-muted"
+            },
+            {
+              "description": "Panel width on wide containers. Default 340px.",
+              "name": "--plotisha-panel-width"
+            },
+            {
+              "description": "Panel shadow.",
+              "name": "--plotisha-panel-shadow"
+            },
+            {
+              "description": "CTA corner radius. Default 10px.",
+              "name": "--plotisha-cta-radius"
+            },
+            {
+              "description": "Bottom sheet height limit. Default 72%.",
+              "name": "--plotisha-sheet-max-height"
+            },
+            {
+              "description": "Keyboard focus colour. Default #2563eb.",
+              "name": "--plotisha-focus-ring"
+            },
+            {
+              "description": "Secondary CTA text. Default #ffffff.",
+              "name": "--plotisha-color-on-secondary"
+            },
+            {
+              "description": "Error text and borders. Default #b91c1c.",
+              "name": "--plotisha-color-error"
+            },
+            {
+              "description": "Success messages. Default #047857.",
+              "name": "--plotisha-color-success"
+            },
+            {
+              "description": "Dividers and input borders. Default rgba(15, 23, 42, 0.1).",
+              "name": "--plotisha-panel-border"
+            },
+            {
+              "description": "Form input background. Default #ffffff.",
+              "name": "--plotisha-input-bg"
+            },
+            {
+              "description": "Map corner radius. Default: --plotisha-radius.",
+              "name": "--plotisha-map-radius"
+            },
+            {
+              "description": "Outline of the plot under the pointer. Default #0f172a.",
+              "name": "--plotisha-hover-stroke"
+            },
+            {
+              "description": "Fill opacity of filtered-out or unselectable plots. Default 0.15.",
+              "name": "--plotisha-dimmed-opacity"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The outer frame.",
+              "name": "frame"
+            },
+            {
+              "description": "The map surface.",
+              "name": "map"
+            },
+            {
+              "description": "The details container (panel or sheet).",
+              "name": "details"
+            },
+            {
+              "description": "Loading and error messages.",
+              "name": "overlay"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "apiKey",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Publishable key (pk_test_… / pk_live_…).",
+              "attribute": "api-key"
+            },
+            {
+              "kind": "field",
+              "name": "project",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Project id or slug.",
+              "attribute": "project"
+            },
+            {
+              "kind": "field",
+              "name": "endpoint",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "GraphQL endpoint. Default https://api.plotisha.tech/engine/graphql",
+              "attribute": "endpoint"
+            },
+            {
+              "kind": "field",
+              "name": "provider",
+              "privacy": "public",
+              "type": {
+                "text": "MapProvider | undefined"
+              },
+              "description": "\"osm\" (default) or \"google\" (import \"@plotisha/engine-elements/google\" first).",
+              "attribute": "provider"
+            },
+            {
+              "kind": "field",
+              "name": "selectedPlot",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Plot id to select.",
+              "attribute": "selected-plot"
+            },
+            {
+              "kind": "field",
+              "name": "detailsLayout",
+              "privacy": "public",
+              "type": {
+                "text": "DetailsLayout | undefined"
+              },
+              "description": "\"auto\" (default), \"panel\", \"sheet\" or \"none\".",
+              "attribute": "details-layout"
+            },
+            {
+              "kind": "field",
+              "name": "detailsFields",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Comma-separated detail fields, e.g. \"price,areaSize,plotUsage\".",
+              "attribute": "details-fields"
+            },
+            {
+              "kind": "field",
+              "name": "legend",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show the status legend.",
+              "attribute": "legend"
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "privacy": "public",
+              "type": {
+                "text": "\"all\" | \"available\" | undefined"
+              },
+              "description": "\"all\" (default) or \"available\".",
+              "attribute": "selectable"
+            },
+            {
+              "kind": "field",
+              "name": "tileUrl",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "tile-url"
+            },
+            {
+              "kind": "field",
+              "name": "tileAttribution",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "tile-attribution"
+            },
+            {
+              "kind": "field",
+              "name": "googleApiKey",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "google-api-key"
+            },
+            {
+              "kind": "field",
+              "name": "googleMapId",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "google-map-id"
+            },
+            {
+              "kind": "field",
+              "name": "scrollWheelZoom",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Zoom with the mouse wheel (default off so the page scrolls).",
+              "attribute": "scroll-wheel-zoom"
+            },
+            {
+              "kind": "field",
+              "name": "statusColors",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "JSON object, e.g. '{\"AVAILABLE\":\"#16a34a\"}'.",
+              "attribute": "status-colors"
+            },
+            {
+              "kind": "field",
+              "name": "ctas",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "JSON array of CTA configs (or use config.ctas).",
+              "attribute": "ctas"
+            },
+            {
+              "kind": "field",
+              "name": "currency",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "currency"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "config",
+              "privacy": "public",
+              "type": {
+                "text": "PlotishaMapConfig | undefined"
+              },
+              "description": "Full configuration object. Its values win over attributes."
+            },
+            {
+              "kind": "field",
+              "name": "_state",
+              "privacy": "private",
+              "type": {
+                "text": "ProjectState | null"
+              },
+              "default": "null",
+              "attribute": "_state"
+            },
+            {
+              "kind": "field",
+              "name": "_width",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "_width"
+            },
+            {
+              "kind": "field",
+              "name": "_configError",
+              "privacy": "private",
+              "type": {
+                "text": "EngineError | null"
+              },
+              "default": "null",
+              "attribute": "_configError"
+            },
+            {
+              "kind": "field",
+              "name": "_rendererError",
+              "privacy": "private",
+              "type": {
+                "text": "EngineError | null"
+              },
+              "default": "null",
+              "attribute": "_rendererError"
+            },
+            {
+              "kind": "field",
+              "name": "_activeIndex",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "attribute": "_activeIndex"
+            },
+            {
+              "kind": "field",
+              "name": "_announcement",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "_announcement"
+            },
+            {
+              "kind": "field",
+              "name": "client",
+              "type": {
+                "text": "EngineClient | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "store",
+              "type": {
+                "text": "ProjectStore | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "submitter",
+              "type": {
+                "text": "InquirySubmitter | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "renderer",
+              "type": {
+                "text": "MapRenderer | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "rendererKey",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "connectionKey",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "unsubscribe",
+              "type": {
+                "text": "() => void | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "detailsListeners",
+              "privacy": "private",
+              "default": "new Set<(v: PlotDetailsView) => void>()"
+            },
+            {
+              "kind": "field",
+              "name": "legendListeners",
+              "privacy": "private",
+              "default": "new Set<(v: LegendView) => void>()"
+            },
+            {
+              "kind": "field",
+              "name": "lightContainer",
+              "type": {
+                "text": "HTMLDivElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "reportedConfigErrors",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "focusDetailsOnSelect",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastFocus",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "selectPlot",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "plotId",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Selects a plot by id (same rules and events as a click)."
+            },
+            {
+              "kind": "method",
+              "name": "clearSelection",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the selection and closes the details."
+            },
+            {
+              "kind": "method",
+              "name": "fitProject",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Fits the map to the project boundary (or the plots)."
+            },
+            {
+              "kind": "method",
+              "name": "refresh",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Reloads the project and plots from the API (bypassing the cache)."
+            },
+            {
+              "kind": "method",
+              "name": "getState",
+              "return": {
+                "type": {
+                  "text": "ProjectState | null"
+                }
+              },
+              "description": "Current state: load status, project, plots, counts, selection and details."
+            },
+            {
+              "kind": "method",
+              "name": "resolved",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Resolved"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "rendererStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "RendererStyle"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "Resolved"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "ensureRenderer",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "Resolved"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "ensureConnection",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "Resolved"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "configFailed",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "EngineError"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "rendererFailed",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "EngineError"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onStoreChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "s",
+                  "type": {
+                    "text": "ProjectState"
+                  }
+                },
+                {
+                  "name": "prev",
+                  "type": {
+                    "text": "ProjectState"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncRendererData",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "fit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyEmphasis",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "requestSelect",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "plotId",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "fromPointer",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "detailsInset",
+              "privacy": "private",
+              "description": "Space the details panel or sheet covers, so the selected plot stays visible."
+            },
+            {
+              "kind": "method",
+              "name": "plotRef",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PlotRef | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "layout",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "\"panel\" | \"sheet\" | \"none\""
+                }
+              },
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "Resolved"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "detailsView",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PlotDetailsView"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "legendView",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LegendView"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "describePlot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "p",
+                  "type": {
+                    "text": "PlotFeature"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "announce",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onHostKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "onListKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onListFocus",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderOverlay",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "Resolved"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "The project and its plots are drawn. detail: { project, counts }",
+              "name": "plotisha-ready"
+            },
+            {
+              "description": "Loading failed or the configuration is invalid. detail: { code, message, error }",
+              "name": "plotisha-error"
+            },
+            {
+              "description": "A plot is about to be selected (cancelable). detail: { plotId, plot }",
+              "name": "plotisha-plot-select"
+            },
+            {
+              "description": "The selection was cleared. detail: { plotId }",
+              "name": "plotisha-plot-deselect"
+            },
+            {
+              "description": "A CTA was pressed (cancelable: prevents the built-in form or link). detail: { ctaId, cta, plot }",
+              "name": "plotisha-cta-click"
+            },
+            {
+              "description": "An inquiry is about to be sent (cancelable: send it yourself). detail: { ctaId, plot, input }",
+              "name": "plotisha-inquiry-submit"
+            },
+            {
+              "description": "The inquiry was saved. detail: { ctaId, plot, inquiry }",
+              "name": "plotisha-inquiry-success"
+            },
+            {
+              "description": "The inquiry was refused. detail: { ctaId, plot, error, fieldErrors }",
+              "name": "plotisha-inquiry-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "api-key",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Publishable key (pk_test_… / pk_live_…).",
+              "fieldName": "apiKey"
+            },
+            {
+              "name": "project",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Project id or slug.",
+              "fieldName": "project"
+            },
+            {
+              "name": "endpoint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "GraphQL endpoint. Default https://api.plotisha.tech/engine/graphql",
+              "fieldName": "endpoint"
+            },
+            {
+              "name": "provider",
+              "type": {
+                "text": "MapProvider | undefined"
+              },
+              "description": "\"osm\" (default) or \"google\" (import \"@plotisha/engine-elements/google\" first).",
+              "fieldName": "provider"
+            },
+            {
+              "name": "selected-plot",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Plot id to select.",
+              "fieldName": "selectedPlot"
+            },
+            {
+              "name": "details-layout",
+              "type": {
+                "text": "DetailsLayout | undefined"
+              },
+              "description": "\"auto\" (default), \"panel\", \"sheet\" or \"none\".",
+              "fieldName": "detailsLayout"
+            },
+            {
+              "name": "details-fields",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Comma-separated detail fields, e.g. \"price,areaSize,plotUsage\".",
+              "fieldName": "detailsFields"
+            },
+            {
+              "name": "legend",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show the status legend.",
+              "fieldName": "legend"
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "\"all\" | \"available\" | undefined"
+              },
+              "description": "\"all\" (default) or \"available\".",
+              "fieldName": "selectable"
+            },
+            {
+              "name": "tile-url",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "tileUrl"
+            },
+            {
+              "name": "tile-attribution",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "tileAttribution"
+            },
+            {
+              "name": "google-api-key",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "googleApiKey"
+            },
+            {
+              "name": "google-map-id",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "googleMapId"
+            },
+            {
+              "name": "scroll-wheel-zoom",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Zoom with the mouse wheel (default off so the page scrolls).",
+              "fieldName": "scrollWheelZoom"
+            },
+            {
+              "name": "status-colors",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "JSON object, e.g. '{\"AVAILABLE\":\"#16a34a\"}'.",
+              "fieldName": "statusColors"
+            },
+            {
+              "name": "ctas",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "JSON array of CTA configs (or use config.ctas).",
+              "fieldName": "ctas"
+            },
+            {
+              "name": "currency",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "currency"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "locale"
+            },
+            {
+              "name": "_state",
+              "type": {
+                "text": "ProjectState | null"
+              },
+              "default": "null",
+              "fieldName": "_state"
+            },
+            {
+              "name": "_width",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "_width"
+            },
+            {
+              "name": "_configError",
+              "type": {
+                "text": "EngineError | null"
+              },
+              "default": "null",
+              "fieldName": "_configError"
+            },
+            {
+              "name": "_rendererError",
+              "type": {
+                "text": "EngineError | null"
+              },
+              "default": "null",
+              "fieldName": "_rendererError"
+            },
+            {
+              "name": "_activeIndex",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "fieldName": "_activeIndex"
+            },
+            {
+              "name": "_announcement",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "_announcement"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PlotishaMap",
+          "declaration": {
+            "name": "PlotishaMap",
+            "module": "src/map.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/plot-details.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Details of the selected plot: title, status, images, configured fields and\nCTA buttons. `<plotisha-map>` renders one inside the map (panel on wide\ncontainers, bottom sheet on narrow ones). To show it elsewhere on the page,\nset the map's details layout to \"none\" and add\n`<plotisha-plot-details for=\"MAP_ELEMENT_ID\">`.",
+          "name": "PlotishaPlotDetails",
+          "cssParts": [
+            {
+              "description": "The details container.",
+              "name": "panel"
+            },
+            {
+              "description": "The plot title.",
+              "name": "title"
+            },
+            {
+              "description": "The status chip.",
+              "name": "status"
+            },
+            {
+              "description": "The image strip.",
+              "name": "images"
+            },
+            {
+              "description": "Each field row.",
+              "name": "field"
+            },
+            {
+              "description": "Every CTA button.",
+              "name": "cta"
+            },
+            {
+              "description": "Primary CTA buttons.",
+              "name": "cta-primary"
+            },
+            {
+              "description": "Secondary, outline and ghost CTA buttons.",
+              "name": "cta-secondary"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "for",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "id of the `<plotisha-map>` to follow when placed outside it.",
+              "attribute": "for"
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "privacy": "public",
+              "type": {
+                "text": "PlotDetailsView | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "host",
+              "privacy": "public",
+              "type": {
+                "text": "PlotDetailsHost | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_formCtaId",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "_formCtaId"
+            },
+            {
+              "kind": "field",
+              "name": "detach",
+              "type": {
+                "text": "() => void | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "lastPlotId",
+              "type": {
+                "text": "string | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "attachToMap",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "focusTitle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Moves focus to the plot title (after a selection)."
+            },
+            {
+              "kind": "method",
+              "name": "onCta",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "cta",
+                  "type": {
+                    "text": "CtaConfig"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "closeForm",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "field",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "DetailField"
+                  }
+                },
+                {
+                  "name": "view",
+                  "type": {
+                    "text": "PlotDetailsView"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "images",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "view",
+                  "type": {
+                    "text": "PlotDetailsView"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "ctaButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "cta",
+                  "type": {
+                    "text": "CtaConfig"
+                  }
+                },
+                {
+                  "name": "view",
+                  "type": {
+                    "text": "PlotDetailsView"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "id of the `<plotisha-map>` to follow when placed outside it.",
+              "fieldName": "for"
+            },
+            {
+              "name": "_formCtaId",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "fieldName": "_formCtaId"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PlotishaPlotDetails",
+          "declaration": {
+            "name": "PlotishaPlotDetails",
+            "module": "src/plot-details.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/renderer.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "registerRenderer",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "provider",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "factory",
+              "type": {
+                "text": "RendererFactory"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "getRenderer",
+          "return": {
+            "type": {
+              "text": "RendererFactory | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "provider",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerRenderer",
+          "declaration": {
+            "name": "registerRenderer",
+            "module": "src/renderer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getRenderer",
+          "declaration": {
+            "name": "getRenderer",
+            "module": "src/renderer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tokens",
+          "default": "css` :host { --_primary: var(--plotisha-color-primary, #047857); --_on-primary: var(--plotisha-color-on-primary, #ffffff); --_secondary: var(--plotisha-color-secondary, #1e293b); --_on-secondary: var(--plotisha-color-on-secondary, #ffffff); --_font: var(--plotisha-font-family, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); --_font-size: var(--plotisha-font-size, 14px); --_radius: var(--plotisha-radius, 12px); --_space: var(--plotisha-space, 16px); --_panel-bg: var(--plotisha-panel-bg, #ffffff); --_panel-text: var(--plotisha-panel-text, #0f172a); --_panel-muted: var(--plotisha-panel-muted, #475569); --_panel-border: var(--plotisha-panel-border, rgba(15, 23, 42, 0.1)); --_panel-shadow: var(--plotisha-panel-shadow, 0 10px 30px rgba(15, 23, 42, 0.18)); --_panel-width: var(--plotisha-panel-width, 340px); --_cta-radius: var(--plotisha-cta-radius, 10px); --_focus: var(--plotisha-focus-ring, #2563eb); --_error: var(--plotisha-color-error, #b91c1c); --_success: var(--plotisha-color-success, #047857); --_sheet-max: var(--plotisha-sheet-max-height, 72%); font-family: var(--_font); font-size: var(--_font-size); color: var(--_panel-text); } `",
+          "description": "Design tokens. Override any of them on the element or an ancestor, e.g.\n  plotisha-map { --plotisha-color-primary: #7c3aed; --plotisha-radius: 6px; }"
+        },
+        {
+          "kind": "variable",
+          "name": "shared",
+          "default": "css` *, *::before, *::after { box-sizing: border-box; } .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; } button { font: inherit; } :focus-visible { outline: 3px solid var(--_focus); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } } `"
+        },
+        {
+          "kind": "variable",
+          "name": "buttons",
+          "default": "css` .cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: var(--_cta-radius); border: 1px solid transparent; font-weight: 600; line-height: 1.2; cursor: pointer; text-decoration: none; text-align: center; transition: filter 0.15s ease, background-color 0.15s ease; width: 100%; } .cta:hover { filter: brightness(0.95); } .cta[disabled] { cursor: progress; opacity: 0.7; } .cta.primary { background: var(--cta-bg, var(--_primary)); color: var(--cta-fg, var(--_on-primary)); } .cta.secondary { background: var(--cta-bg, var(--_secondary)); color: var(--cta-fg, var(--_on-secondary)); } .cta.outline { background: transparent; border-color: var(--cta-bg, var(--_primary)); color: var(--cta-fg, var(--cta-bg, var(--_primary))); } .cta.ghost { background: transparent; color: var(--cta-fg, var(--cta-bg, var(--_primary))); } .icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0; border: 0; border-radius: 999px; background: transparent; color: var(--_panel-muted); cursor: pointer; } .icon-button:hover { background: rgba(15, 23, 42, 0.06); } .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } } `"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "tokens",
+          "declaration": {
+            "name": "tokens",
+            "module": "src/styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "shared",
+          "declaration": {
+            "name": "shared",
+            "module": "src/styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "buttons",
+          "declaration": {
+            "name": "buttons",
+            "module": "src/styles.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

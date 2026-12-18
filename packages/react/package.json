@@ -1,0 +1,45 @@
+{
+  "name": "@plotisha/engine-react",
+  "version": "0.1.0",
+  "description": "React components for Plotisha Engine: <PlotishaMap> with typed props and events, SSR-safe.",
+  "license": "MIT",
+  "author": "Plotisha Network Limited",
+  "homepage": "https://plotisha.tech/docs/components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samxtu/plotisha-engine-components.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/samxtu/plotisha-engine-components/issues",
+  "keywords": ["plotisha", "plotisha-engine", "react", "nextjs", "map", "gis", "real-estate", "plots"],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plotisha/engine-elements": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3"
+  },
+  "publishConfig": { "access": "public" }
+}
